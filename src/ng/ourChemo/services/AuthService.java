@@ -1,12 +1,16 @@
 package ng.ourChemo.services;
 
+import ng.ourChemo.dtos.requests.LoginUserRequest;
+import ng.ourChemo.dtos.requests.LogoutUserRequest;
 import ng.ourChemo.dtos.requests.RegisterUserRequest;
+import ng.ourChemo.dtos.responses.RegisterUserResponse;
 
 public interface AuthService {
-    RegisterUserRequest registerChemist(RegisterUserRequest request);
+    RegisterUserResponse registerChemist(RegisterUserRequest request);
 
-    String login(String username, String password);
+    String login(LoginUserRequest request);
 
-    String logout(String username);
+    String logout(LogoutUserRequest request);
+
     int count();
 }

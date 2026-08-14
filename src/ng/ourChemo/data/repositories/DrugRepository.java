@@ -5,7 +5,7 @@ import ng.ourChemo.data.models.Drug;
 public interface DrugRepository {
     long count();
 
-    void save(Drug drug);
+    Drug save(Drug drug);
 
     void delete(Drug drug);
 
@@ -13,4 +13,9 @@ public interface DrugRepository {
 
     Drug findById(int id);
 
+    Drug findDrugByName(String drugName);
+
+    Drug findByBrandName(String brandName);
+
+    Drug findDrugByNameAndBrand(String name,String brand);
 }

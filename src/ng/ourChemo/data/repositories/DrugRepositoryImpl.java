@@ -5,8 +5,8 @@ import ng.ourChemo.data.models.Drug;
 import java.util.ArrayList;
 
 public class DrugRepositoryImpl implements DrugRepository{
-    private ArrayList<Drug> drugs = new ArrayList<Drug>();
-    private int count;
+    private static ArrayList<Drug> drugs = new ArrayList<Drug>();
+    private static int count;
 
     @Override
     public long count() {
@@ -14,13 +14,19 @@ public class DrugRepositoryImpl implements DrugRepository{
     }
 
     @Override
-    public void save(Drug drug){
+    public Drug save(Drug drug){
         if(newDrug(drug)){
+            String drugName = drug.getName().toLowerCase();
+            drug.setName(drugName);
+            String brandName = drug.getBrand().toLowerCase();
+            drug.setBrand(brandName);
             saveDrug(drug);
+            return drug;
         }else{
             Drug foundDrug = findById(drug.getId());
             drugs.remove(foundDrug);
             drugs.add(drug);
+            return drug;
         }
 
     }
@@ -56,6 +62,36 @@ public class DrugRepositoryImpl implements DrugRepository{
     @Override
     public void deleteAll(){
         drugs.removeAll(drugs);
+        count = 0;
+    }
+
+    @Override
+    public Drug findDrugByName(String drugName){
+        for(Drug drug: drugs){
+            if(drug.getName().equals(drugName.toLowerCase())){
+                return drug;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Drug findByBrandName(String brandName) {
+        for(Drug drug: drugs){
+            if(drug.getBrand().equals(brandName.toLowerCase())){
+                return drug;
+            }
+        }
+        return null;
+    }
+
+    public Drug findDrugByNameAndBrand(String drugName,String brandName){
+        for(Drug drug: drugs){
+            if(drug.getBrand().equals(brandName.toLowerCase()) && drug.getName().equals(drugName.toLowerCase())){
+                return drug;
+            }
+        }
+        return null;
     }
 
 }

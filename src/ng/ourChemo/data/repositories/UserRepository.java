@@ -4,7 +4,7 @@ import ng.ourChemo.data.models.User;
 public interface UserRepository {
     int count();
 
-    void save(User user);
+    User save(User user);
 
     void delete(User user);
 

@@ -35,7 +35,7 @@ public class DispensedDrug {
         this.quantity = quantity;
     }
 
-    public int getTotalPrice() {
+    public double getTotalPrice() {
         return quantity * drug.getPrice();
     }
 
